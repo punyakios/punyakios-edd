@@ -26,3 +26,6 @@ Integrated QRIS payment gateway for PunyaKios, specifically designed for Easy Di
 
 ## License
 MIT License.
+
+## Support
+For technical support or inquiries, please visit [punyakios.web.id](https://punyakios.web.id) or contact us via the merchant dashboard.

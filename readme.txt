@@ -13,6 +13,9 @@ Accept automated QRIS payments through the PunyaKios merchant service directly o
 
 PunyaKios provides a seamless payment experience for Indonesian customers, allowing them to pay using any QRIS-supported application (Gopay, OVO, Dana, LinkAja, and various Mobile Banking).
 
+== Support ==
+For technical support or inquiries, please visit https://punyakios.web.id or contact us via the merchant dashboard.
+
 == Installation ==
 
 1. Upload the `punyakios-edd` folder to the `/wp-content/plugins/` directory.
