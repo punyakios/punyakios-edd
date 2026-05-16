@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" width="150" alt="PunyaKios Logo">
+</p>
+
 # PunyaKios Payment Gateway for Easy Digital Downloads
 
 Integrated QRIS payment gateway for PunyaKios, specifically designed for Easy Digital Downloads (EDD).

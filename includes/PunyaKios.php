@@ -1,6 +1,13 @@
 <?php
+/**
+ * PunyaKios SDK for WordPress
+ */
 
 namespace PunyaKios;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 class PunyaKios {
     private $apiKey;
@@ -32,35 +39,35 @@ class PunyaKios {
     }
 
     private function request($method, $endpoint, $data = null) {
-        $ch = curl_init($this->baseUrl . $endpoint);
+        $url = $this->baseUrl . $endpoint;
         
-        $headers = [
-            'X-API-Key: ' . $this->apiKey,
-            'Content-Type: application/json',
-            'Accept: application/json'
-        ];
-
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method);
+        $args = array(
+            'method'    => $method,
+            'headers'   => array(
+                'X-API-Key'    => $this->apiKey,
+                'Content-Type' => 'application/json',
+                'Accept'       => 'application/json',
+            ),
+            'timeout'   => 30,
+            'sslverify' => true,
+        );
 
         if ($data) {
-            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+            $args['body'] = json_encode($data);
         }
 
-        $response = curl_exec($ch);
-        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        
-        if (curl_errno($ch)) {
-            throw new \Exception('Curl Error: ' . curl_error($ch));
+        $response = wp_remote_request($url, $args);
+
+        if (is_wp_error($response)) {
+            throw new \Exception('PunyaKios API Error: ' . esc_html($response->get_error_message()));
         }
 
-        curl_close($ch);
-        $decoded = json_decode($response, true);
+        $body = wp_remote_retrieve_body($response);
+        $code = wp_remote_retrieve_response_code($response);
 
-        return [
-            'status_code' => $httpCode,
-            'data' => $decoded
-        ];
+        return array(
+            'status_code' => $code,
+            'data'        => json_decode($body, true)
+        );
     }
 }

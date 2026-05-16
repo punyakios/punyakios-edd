@@ -15,7 +15,8 @@ add_filter('edd_payment_gateways', 'punyakios_edd_register_gateway');
 function punyakios_edd_register_gateway($gateways) {
     $gateways['punyakios'] = array(
         'admin_label'    => 'PunyaKios (QRIS)',
-        'checkout_label' => 'QRIS (PunyaKios)'
+        'checkout_label' => 'QRIS (PunyaKios)',
+        'icon'           => plugin_dir_url(__FILE__) . 'assets/logo.png'
     );
     return $gateways;
 }
